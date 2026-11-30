@@ -47,3 +47,12 @@ function show(i){const p=P[i];$("j-raz").textContent=p.raz;$("j-emo").textConten
  $("pains").innerHTML=li(p.pains);$("gains").innerHTML=li(p.gains);
  $("relief").innerHTML=p.rel.map(r=>`<li><span class="tag">${r[0]}</span>${r[1]}</li>`).join("");}
 box.addEventListener("change",e=>show(+e.target.value));show(0);
+
+// Foto: se il file esiste in public/foto/ sostituisce il segnaposto.
+document.querySelectorAll('.photo[data-file]').forEach((f)=>{
+  const img=new Image();
+  img.alt=f.dataset.alt||'';
+  img.loading='lazy';
+  img.onload=()=>{f.prepend(img);f.classList.add('has-img');};
+  img.src='/foto/'+f.dataset.file;
+});

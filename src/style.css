@@ -162,7 +162,35 @@ section.s>*{min-width:0}
 .contact span{background:rgba(255,255,255,.07);color:#e6ebf0;padding:10px 14px;border-radius:var(--r-md);font-size:15px;user-select:all}
 footer{padding-block:24px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--band-muted)}
 
+/* foto: segnaposto finché il file non esiste in public/foto/ */
+.photo{position:relative;margin:0;aspect-ratio:var(--ratio,4/3);max-width:100%;border-radius:var(--r-xl);overflow:hidden;background:repeating-linear-gradient(135deg,var(--sunken) 0 14px,var(--card) 14px 28px);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:flex-end}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has-img{background:none;box-shadow:var(--shadow-md)}
+.photo.has-img .ph-label{display:none}
+.ph-label{margin:14px;background:var(--card);color:var(--text);border-radius:var(--r-md);padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;box-shadow:var(--shadow-sm)}
+.ph-label span{font-size:12px;color:var(--text-muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+.hero-text{display:flex;flex-direction:column;gap:28px}
+.hero .photo{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,rgba(255,255,255,.02) 14px 28px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.hero .photo.has-img{box-shadow:0 0 0 6px rgba(69,229,237,.25)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:14px}
+.gallery .photo{aspect-ratio:auto;min-height:220px}
+.gallery .g-wide{grid-column:span 2}
+.gallery .g-tall{grid-row:span 2}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.voice{margin:0;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.voice p{font-family:var(--f-display);font-style:italic;font-size:22px;line-height:1.3;color:var(--text)}
+.voice footer{display:flex;flex-direction:column;font-size:14px}
+.voice footer b{color:var(--text)}
+.who-more{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+.who-more>*{min-width:0}
+
 @media (max-width:900px){
+  .hero-grid,.who-more{grid-template-columns:1fr}
+  .hero-photo{max-width:340px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .voices{grid-template-columns:1fr}
   .cols2,.canvas,.ai2,.cta-in{grid-template-columns:1fr}
   .river,.three,.who{grid-template-columns:1fr}
   .guar{grid-template-columns:1fr 1fr}
