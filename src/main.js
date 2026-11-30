@@ -57,7 +57,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   img.src='/foto/'+f.dataset.file;
 });
 
-// Sfogati: registrazione vocale di massimo 60 secondi, solo nel browser finché non si invia.
+// Dove fa male: registrazione vocale di massimo 60 secondi, solo nel browser finché non si invia.
 (() => {
   const btn = document.getElementById('vent-btn');
   if (!btn) return;
@@ -109,7 +109,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   }
   function stop() { clearInterval(timer); if (rec && rec.state !== 'inactive') rec.stop(); }
   btn.addEventListener('click', () => (rec ? stop() : start()));
-  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Sfogati'; status.textContent = 'Premi e sfogati. Il gong suona dopo 60 secondi.'; });
+  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Dimmelo'; status.textContent = 'Premi e parla. Il gong suona dopo 60 secondi.'; });
   consent.addEventListener('change', () => { send.disabled = !consent.checked || !blob; });
   send.addEventListener('click', async () => {
     if (!blob || !consent.checked) return;
@@ -122,7 +122,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
     try {
       const r = await fetch('/api/sfogo', { method: 'POST', body: fd });
       if (!r.ok) throw new Error(String(r.status));
-      after.hidden = true; status.textContent = 'Arrivato. Respira: la riunione delle 15 ti aspetta.'; label.textContent = 'Sfogati'; blob = null; consent.checked = false;
+      after.hidden = true; status.textContent = 'Arrivato. Respira: la riunione delle 15 ti aspetta.'; label.textContent = 'Dimmelo'; blob = null; consent.checked = false;
     } catch {
       send.disabled = false;
       status.textContent = 'Invio non riuscito. Riprova tra poco o scrivimi a max@intellitalia.it.';
