@@ -142,3 +142,18 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   document.getElementById('privacy-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 })();
+
+// Calendario prenotazioni Google: caricato solo su richiesta, niente chiamate a Google prima del clic.
+(() => {
+  const btn = document.getElementById('booking-load');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1moQmdvh9-0wiTeuce3YjVz3m39qKRP15nS7HqE_rpd2SBOzEGATaf4RCGDvkDY9J0FDZ5CfZJ?gv=true';
+    f.title = 'Prenota una call con Massimo Caria';
+    f.loading = 'lazy';
+    const box = document.getElementById('booking-frame');
+    box.replaceChildren(f);
+    box.classList.add('loaded');
+  });
+})();
