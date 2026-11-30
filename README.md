@@ -1,6 +1,6 @@
 # consulting.destinova.it
 
-Landing di Massimo Caria · Destinova Consulting: "Prima il problema".
+Landing di MC · Massimo Caria: "Prima il problema".
 
 Sito statico costruito con Vite. Nessun backend, nessuna chiave API, nessun tracciamento. I font sono ospitati sul sito stesso (pacchetti @fontsource), quindi la pagina non chiama servizi di terze parti.
 
