@@ -44,7 +44,7 @@ export async function POST(request) {
     const r = await fetch(scriptUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ secret, name: `sfogo-${stamp}.${ext}`, mime: type, data, contatto }),
+      body: JSON.stringify({ secret, name: `dove-fa-male-${stamp}.${ext}`, mime: type, data, contatto }),
       redirect: 'follow',
     });
     const out = await r.json().catch(() => null);
