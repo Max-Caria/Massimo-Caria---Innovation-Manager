@@ -56,3 +56,74 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   img.onload=()=>{f.prepend(img);f.classList.add('has-img');};
   img.src='/foto/'+f.dataset.file;
 });
+
+// Sfogati: registrazione vocale di massimo 60 secondi, solo nel browser finché non si invia.
+(() => {
+  const btn = document.getElementById('vent-btn');
+  if (!btn) return;
+  const $ = (id) => document.getElementById(id);
+  const label = $('vent-label'), time = $('vent-time'), ring = $('vent-ring'), status = $('vent-status');
+  const after = $('vent-after'), audio = $('vent-audio'), consent = $('vent-consent'), send = $('vent-send');
+  const MAX = 60, C = 339.3;
+  const prompts = [
+    'Cosa ti fa perdere più tempo ogni settimana?',
+    'Quale riunione aboliresti domani mattina?',
+    'Cosa chiedi sempre al tuo team, e non arriva mai?',
+    'Se potessi cambiare una sola cosa, quale sarebbe?',
+    'Dove ti senti più spesso a rincorrere le urgenze?'
+  ];
+  let pi = 0;
+  const promptEl = $('vent-prompt');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) setInterval(() => { if (!rec) { pi = (pi + 1) % prompts.length; promptEl.textContent = prompts[pi]; } }, 5000);
+
+  let rec = null, chunks = [], timer = null, left = MAX, blob = null, stream = null;
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const draw = () => { time.textContent = fmt(left); ring.style.strokeDashoffset = String(C * left / MAX); };
+
+  async function start() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      status.textContent = 'Questo browser non registra audio. Scrivimi a max@intellitalia.it.';
+      return;
+    }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch { status.textContent = 'Serve il permesso del microfono. Puoi darlo dalle impostazioni del browser e riprovare.'; return; }
+    chunks = []; blob = null; after.hidden = true; left = MAX; draw();
+    rec = new MediaRecorder(stream);
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+      audio.src = URL.createObjectURL(blob);
+      after.hidden = false;
+      btn.classList.remove('rec'); label.textContent = 'Registra di nuovo';
+      status.textContent = 'Fatto. Riascoltalo e, se ti va, mandamelo.';
+      rec = null;
+    };
+    rec.start();
+    btn.classList.add('rec'); label.textContent = 'Stop';
+    status.textContent = 'Ti ascolto.';
+    timer = setInterval(() => { left -= 1; draw(); if (left <= 0) stop(); }, 1000);
+  }
+  function stop() { clearInterval(timer); if (rec && rec.state !== 'inactive') rec.stop(); }
+  btn.addEventListener('click', () => (rec ? stop() : start()));
+  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Registra'; status.textContent = 'Premi e parla. Si ferma da solo dopo un minuto.'; });
+  consent.addEventListener('change', () => { send.disabled = !consent.checked || !blob; });
+  send.addEventListener('click', async () => {
+    if (!blob || !consent.checked) return;
+    send.disabled = true; status.textContent = 'Invio in corso…';
+    const fd = new FormData();
+    fd.append('audio', blob, 'sfogo.' + (blob.type.includes('mp4') ? 'm4a' : 'webm'));
+    fd.append('contatto', $('vent-contact').value.slice(0, 200));
+    fd.append('consenso', 'si');
+    try {
+      const r = await fetch('/api/sfogo', { method: 'POST', body: fd });
+      if (!r.ok) throw new Error(String(r.status));
+      after.hidden = true; status.textContent = 'Arrivato. Grazie: lo ascolto io, di persona.';
+    } catch {
+      send.disabled = false;
+      status.textContent = 'Invio non riuscito. Riprova tra poco o scrivimi a max@intellitalia.it.';
+    }
+  });
+  draw();
+})();

@@ -32,6 +32,7 @@
         <a href="#persone">Le persone</a>
         <a href="#metodo">Il metodo</a>
         <a href="#ai">L'AI</a>
+        <a href="#sfogati">Sfogati</a>
         <a href="#contatti">Contatti</a>
       </nav>
     </header>
@@ -212,6 +213,38 @@
     <div class="who-more">
       <figure class="photo " data-file="max-in-azione.jpg" data-alt="Massimo Caria durante un workshop" style="--ratio:3/2"><figcaption class="ph-label"><b>Tu in azione durante un workshop</b><span>public/foto/max-in-azione.jpg</span></figcaption></figure>
       <p class="lead">Vengo dalla psicologia organizzativa e lavoro con metodi bottom-up, Design Thinking e Agile. Nel 2017 ho fondato tooly.tips, il primo marketplace tech per l'ospitalità in Italia, incubato al NOI Techpark di Bolzano.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="s" id="sfogati">
+    <div class="vent">
+      <div class="vent-text">
+        <p class="over">Per chi guida un team</p>
+        <h2>Sfogati. Hai un minuto.</h2>
+        <p class="lead">Dimmi a voce tutto quello che vorresti cambiare del tuo lavoro. Senza filtri, senza slide, senza dover sembrare bravo. È il primo passo per uscire dal fiume: dirlo ad alta voce.</p>
+        <p class="vent-prompt" id="vent-prompt" aria-live="polite">Cosa ti fa perdere più tempo ogni settimana?</p>
+        <p class="note">La registrazione resta sul tuo dispositivo finché non premi Invia. Arriva solo a me, Massimo. Nessuna AI la ascolta o la trascrive.</p>
+      </div>
+      <div class="vent-box">
+        <button type="button" class="vent-btn" id="vent-btn" aria-describedby="vent-status">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="vent-ring"/></svg>
+          <span class="vent-label" id="vent-label">Registra</span>
+          <span class="vent-time" id="vent-time">1:00</span>
+        </button>
+        <p class="vent-status" id="vent-status" aria-live="polite">Premi e parla. Si ferma da solo dopo un minuto.</p>
+        <div class="vent-after" id="vent-after" hidden>
+          <audio id="vent-audio" controls></audio>
+          <label class="consent"><input type="checkbox" id="vent-consent"> Acconsento a inviare la mia registrazione a Massimo Caria, che la userà solo per ricontattarmi e la cancellerà entro 30 giorni.</label>
+          <label class="field-in"><span>Come ti ricontatto? (email o telefono, facoltativo)</span><input type="text" id="vent-contact" autocomplete="email"></label>
+          <div class="ctas">
+            <button type="button" class="btn accent" id="vent-send" disabled>Invia a Massimo</button>
+            <button type="button" class="btn plain" id="vent-redo">Ricomincia</button>
+          </div>
+        </div>
+        <p class="note" id="vent-alt">Preferisci scrivere? <a href="mailto:max@intellitalia.it?subject=Sfogati">max@intellitalia.it</a></p>
+      </div>
     </div>
   </section>
 </div>
