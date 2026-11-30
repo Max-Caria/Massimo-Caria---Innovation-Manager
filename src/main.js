@@ -66,11 +66,11 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   const after = $('vent-after'), audio = $('vent-audio'), consent = $('vent-consent'), send = $('vent-send');
   const MAX = 60, C = 339.3;
   const prompts = [
-    'Quale decisione rimandi da troppo tempo?',
-    'Dove si perde il lavoro del tuo team, tra una consegna e l\'altra?',
-    'Quale riunione cancelleresti da domani?',
-    'Cosa finisce sempre sulla tua scrivania e non dovrebbe?',
-    'Quale numero guardi ogni mese senza che ti dica niente?'
+    'Quante riunioni di oggi potevano essere una mail?',
+    'Quanti chilometri di autostrada per una firma?',
+    'Quanti webinar sull\'AI ti hanno proposto questa settimana?',
+    'Qual è la parola che non vuoi più sentire in riunione?',
+    'Cosa faresti con un\'ora libera vera, senza notifiche?'
   ];
   let pi = 0;
   const promptEl = $('vent-prompt');
@@ -87,7 +87,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
       return;
     }
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch { status.textContent = 'Serve il permesso del microfono. Puoi darlo dalle impostazioni del browser e riprovare.'; return; }
+    catch { status.textContent = 'Il microfono è timido: dagli il permesso dalle impostazioni del browser e riprova.'; return; }
     chunks = []; blob = null; after.hidden = true; left = MAX; draw();
     rec = new MediaRecorder(stream);
     rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
@@ -97,17 +97,17 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
       audio.src = URL.createObjectURL(blob);
       after.hidden = false;
       btn.classList.remove('rec'); label.textContent = 'Di nuovo';
-      status.textContent = 'Fatto. Riascoltalo e, se ti va, mandamelo.';
+      status.textContent = 'Fatto. Già meglio? Riascoltalo e, se ti va, mandamelo.';
       rec = null;
     };
     rec.start();
-    btn.classList.add('rec'); label.textContent = 'Stop';
-    status.textContent = 'Ti ascolto.';
+    btn.classList.add('rec'); label.textContent = 'Basta così';
+    status.textContent = 'Ti ascolto. Senza interromperti, promesso.';
     timer = setInterval(() => { left -= 1; draw(); if (left <= 0) stop(); }, 1000);
   }
   function stop() { clearInterval(timer); if (rec && rec.state !== 'inactive') rec.stop(); }
   btn.addEventListener('click', () => (rec ? stop() : start()));
-  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Sfogati'; status.textContent = 'Premi e parla. Dopo un minuto mi fermo io.'; });
+  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Sfogati'; status.textContent = 'Premi e sfogati. Il gong suona dopo 60 secondi.'; });
   consent.addEventListener('change', () => { send.disabled = !consent.checked || !blob; });
   send.addEventListener('click', async () => {
     if (!blob || !consent.checked) return;
@@ -120,7 +120,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
     try {
       const r = await fetch('/api/sfogo', { method: 'POST', body: fd });
       if (!r.ok) throw new Error(String(r.status));
-      after.hidden = true; status.textContent = 'Arrivato. Grazie: lo ascolto io, di persona.'; label.textContent = 'Sfogati'; blob = null; consent.checked = false;
+      after.hidden = true; status.textContent = 'Arrivato. Respira: la riunione delle 15 ti aspetta.'; label.textContent = 'Sfogati'; blob = null; consent.checked = false;
     } catch {
       send.disabled = false;
       status.textContent = 'Invio non riuscito. Riprova tra poco o scrivimi a max@intellitalia.it.';

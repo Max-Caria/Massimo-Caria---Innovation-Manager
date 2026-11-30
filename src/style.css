@@ -249,3 +249,8 @@ footer a{color:inherit}
 .vent-guar li{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:var(--r-md);background:var(--sunken);border-left:3px solid var(--cyan-700);font-size:14px;line-height:1.45}
 .vent-guar b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
 @media (max-width:560px){.vent-guar{grid-template-columns:1fr}}
+
+.vent-rules{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:24px}
+.vent-rules .vent-guar{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.vent-rules .vent-guar{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vent-rules .vent-guar{grid-template-columns:1fr}}
