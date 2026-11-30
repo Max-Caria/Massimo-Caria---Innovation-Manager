@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Riceve uno "sfogo" vocale dal sito e lo passa allo script Google che lo salva nella cartella Drive di Massimo.
 // Gira a Francoforte (vedi vercel.json). Non salva nulla da sé: niente database, niente log del contenuto.
 //
@@ -60,6 +61,11 @@ export async function POST(request) {
     if (!r.ok || !out || !out.ok) {
       // Solo diagnostica tecnica: mai il contenuto dell'audio o il contatto.
       console.log('dove-fa-male script', r.status, r.url.split('?')[0], out ? JSON.stringify(out) : text.slice(0, 200).replace(/\s+/g, ' '));
+      if (out && out.error === 'auth') {
+        // Impronta non reversibile del segreto, per capire se coincide con quello dello script.
+        const h = createHash('sha256').update(secret).digest('hex').slice(0, 8);
+        console.log('dove-fa-male secret', secret.length, h, scriptUrl.slice(-12));
+      }
       throw new Error('script');
     }
   } catch (e) {
