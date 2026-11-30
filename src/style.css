@@ -265,3 +265,9 @@ footer a{color:inherit}
 .booking-frame iframe{display:block;width:100%;height:640px;border:0;border-radius:var(--r-md);background:#fff}
 @media (max-width:560px){.booking{padding:20px}.booking-frame iframe{height:760px}}
 .booking .note{color:var(--text-muted)}
+/* Scene: strisce panoramiche (immagini generate con AI, dichiarato nel piè di pagina) */
+.photo.scene{width:100%;margin-top:36px}
+.photo.scene-top{margin-top:72px}
+.band .photo.scene:not(.has-img){background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,rgba(255,255,255,.02) 14px 28px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+@media (max-width:720px){.photo.scene{aspect-ratio:16/9}}
+.photo[data-file="scena-03-mappa-dall-alto.jpg"] img{object-position:center 20%}

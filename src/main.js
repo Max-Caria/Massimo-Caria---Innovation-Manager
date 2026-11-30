@@ -53,8 +53,11 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   const img=new Image();
   img.alt=f.dataset.alt||'';
   img.loading='lazy';
-  img.onload=()=>{f.prepend(img);f.classList.add('has-img');};
+  // L'immagine va inserita subito: un'immagine lazy fuori dal DOM non si carica mai.
+  img.onload=()=>f.classList.add('has-img');
+  img.onerror=()=>img.remove();
   img.src='/foto/'+f.dataset.file;
+  f.prepend(img);
 });
 
 // Dove fa male: registrazione vocale di massimo 60 secondi, solo nel browser finché non si invia.
