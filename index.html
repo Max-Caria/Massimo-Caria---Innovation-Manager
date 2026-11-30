@@ -27,12 +27,12 @@
     <header class="bar">
       <a class="brand" href="#top">Massimo Caria<span> · Destinova Consulting</span></a>
       <nav aria-label="Sezioni">
+        <a href="#sfogati">Sfogati</a>
         <a href="#rumore">Il rumore</a>
         <a href="#ascolto">L'ascolto</a>
         <a href="#persone">Le persone</a>
         <a href="#metodo">Il metodo</a>
         <a href="#ai">L'AI</a>
-        <a href="#sfogati">Sfogati</a>
         <a href="#contatti">Contatti</a>
       </nav>
     </header>
@@ -46,12 +46,51 @@
       </div>
       <div class="ctas">
         <a class="btn accent" href="#contatti">Partiamo dai vostri problemi</a>
-        <a class="btn ghost" href="#metodo">Come lavoro</a>
+        <a class="btn ghost" href="#sfogati">Sfogati: un minuto, riservato</a>
       </div>
      </div>
       <figure class="photo hero-photo" data-file="max-ritratto.jpg" data-alt="Massimo Caria" style="--ratio:4/5"><figcaption class="ph-label"><b>Il tuo ritratto: un sorriso spontaneo</b><span>public/foto/max-ritratto.jpg</span></figcaption></figure>
     </div>
   </div>
+</div>
+
+<div class="wrap">
+  <section class="s" id="sfogati">
+    <div class="vent">
+      <div class="vent-text">
+        <p class="over">Spazio riservato · per chi dirige</p>
+        <h2>Sfogati. Dimmi cosa non funziona.</h2>
+        <p class="lead">Chi guida un'organizzazione ha raramente un posto dove dire ad alta voce cosa non va. Qui hai un minuto, a voce, e dall'altra parte qualcuno che ascolta per mestiere. Nessuna slide, nessun ruolo da difendere.</p>
+        <p class="vent-prompt" id="vent-prompt" aria-live="polite">Quale decisione rimandi da troppo tempo?</p>
+        <ul class="vent-guar" aria-label="Le garanzie">
+          <li><b>Riservato</b><span>Lo ascolto solo io. Non lo condivido, non lo cito, non lo pubblico.</span></li>
+          <li><b>Sotto il tuo controllo</b><span>Resta sul tuo dispositivo finché non decidi di inviarlo. Il contatto è facoltativo.</span></li>
+          <li><b>A tempo</b><span>Dopo 30 giorni si cancella in automatico. Prima, se me lo chiedi.</span></li>
+          <li><b>Nessun secondo fine</b><span>Niente newsletter, niente profilazione, nessuna AI che decide qualcosa su di te.</span></li>
+        </ul>
+        <p class="note"><button type="button" class="linkish" data-privacy>Come tratto la tua voce</button> · <a href="/privacy.html">Informativa completa</a></p>
+      </div>
+      <div class="vent-box">
+        <button type="button" class="vent-btn" id="vent-btn" aria-describedby="vent-status">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="vent-ring"/></svg>
+          <span class="vent-label" id="vent-label">Sfogati</span>
+          <span class="vent-time" id="vent-time">1:00</span>
+        </button>
+        <p class="vent-status" id="vent-status" aria-live="polite">Premi e parla. Dopo un minuto mi fermo io.</p>
+        <div class="vent-after" id="vent-after" hidden>
+          <audio id="vent-audio" controls></audio>
+          <label class="consent"><input type="checkbox" id="vent-consent"> <span>Ho letto <button type="button" class="linkish" data-privacy>l'informativa</button> e acconsento a inviare la registrazione a Massimo Caria, che la conserva nel suo Google Drive per 30 giorni.</span></label>
+          <label class="field-in"><span>Vuoi una risposta? Lasciami email o telefono (facoltativo)</span><input type="text" id="vent-contact" autocomplete="email" maxlength="200"></label>
+          <label class="hp" aria-hidden="true">Sito <input type="text" id="vent-hp" tabindex="-1" autocomplete="off"></label>
+          <div class="ctas">
+            <button type="button" class="btn accent" id="vent-send" disabled>Mandami lo sfogo</button>
+            <button type="button" class="btn plain" id="vent-redo">Ricomincia</button>
+          </div>
+        </div>
+        <p class="note" id="vent-alt">Preferisci scrivere? <a href="mailto:max@intellitalia.it?subject=Sfogati">max@intellitalia.it</a> · <a href="/privacy.html">Privacy</a></p>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="wrap">
@@ -213,39 +252,6 @@
     <div class="who-more">
       <figure class="photo " data-file="max-in-azione.jpg" data-alt="Massimo Caria durante un workshop" style="--ratio:3/2"><figcaption class="ph-label"><b>Tu in azione durante un workshop</b><span>public/foto/max-in-azione.jpg</span></figcaption></figure>
       <p class="lead">Vengo dalla psicologia organizzativa e lavoro con metodi bottom-up, Design Thinking e Agile. Nel 2017 ho fondato tooly.tips, il primo marketplace tech per l'ospitalità in Italia, incubato al NOI Techpark di Bolzano.</p>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <section class="s" id="sfogati">
-    <div class="vent">
-      <div class="vent-text">
-        <p class="over">Per chi guida un team</p>
-        <h2>Sfogati. Dimmi tutto quello che non va.</h2>
-        <p class="lead">Un minuto, a voce. La riunione che aboliresti, il file che gira tre volte, l'urgenza che urgente non era. Senza filtri, senza slide, senza dover sembrare bravo. Dirlo ad alta voce è già il primo passo fuori dal fiume.</p>
-        <p class="vent-prompt" id="vent-prompt" aria-live="polite">Cosa ti fa perdere più tempo ogni settimana?</p>
-        <p class="note">Finché non premi Invia, la registrazione resta sul tuo dispositivo. Poi arriva solo a me e la ascolto io, di persona. Dopo 30 giorni si cancella da sola. <button type="button" class="linkish" data-privacy>Come tratto la tua voce</button></p>
-      </div>
-      <div class="vent-box">
-        <button type="button" class="vent-btn" id="vent-btn" aria-describedby="vent-status">
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="vent-ring"/></svg>
-          <span class="vent-label" id="vent-label">Sfogati</span>
-          <span class="vent-time" id="vent-time">1:00</span>
-        </button>
-        <p class="vent-status" id="vent-status" aria-live="polite">Premi e parla. Dopo un minuto mi fermo io.</p>
-        <div class="vent-after" id="vent-after" hidden>
-          <audio id="vent-audio" controls></audio>
-          <label class="consent"><input type="checkbox" id="vent-consent"> <span>Ho letto <button type="button" class="linkish" data-privacy>l'informativa</button> e acconsento a inviare la registrazione a Massimo Caria, che la conserva nel suo Google Drive per 30 giorni.</span></label>
-          <label class="field-in"><span>Vuoi una risposta? Lasciami email o telefono (facoltativo)</span><input type="text" id="vent-contact" autocomplete="email" maxlength="200"></label>
-          <label class="hp" aria-hidden="true">Sito <input type="text" id="vent-hp" tabindex="-1" autocomplete="off"></label>
-          <div class="ctas">
-            <button type="button" class="btn accent" id="vent-send" disabled>Mandami lo sfogo</button>
-            <button type="button" class="btn plain" id="vent-redo">Ricomincia</button>
-          </div>
-        </div>
-        <p class="note" id="vent-alt">Preferisci scrivere? <a href="mailto:max@intellitalia.it?subject=Sfogati">max@intellitalia.it</a> · <a href="/privacy.html">Privacy</a></p>
-      </div>
     </div>
   </section>
 </div>

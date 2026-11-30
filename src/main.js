@@ -66,11 +66,11 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   const after = $('vent-after'), audio = $('vent-audio'), consent = $('vent-consent'), send = $('vent-send');
   const MAX = 60, C = 339.3;
   const prompts = [
-    'Cosa ti fa perdere più tempo ogni settimana?',
-    'Quale riunione aboliresti domani mattina?',
-    'Cosa chiedi sempre al tuo team, e non arriva mai?',
-    'Se potessi cambiare una sola cosa, quale sarebbe?',
-    'Dove ti senti più spesso a rincorrere le urgenze?'
+    'Quale decisione rimandi da troppo tempo?',
+    'Dove si perde il lavoro del tuo team, tra una consegna e l\'altra?',
+    'Quale riunione cancelleresti da domani?',
+    'Cosa finisce sempre sulla tua scrivania e non dovrebbe?',
+    'Quale numero guardi ogni mese senza che ti dica niente?'
   ];
   let pi = 0;
   const promptEl = $('vent-prompt');
