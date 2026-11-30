@@ -222,28 +222,29 @@
     <div class="vent">
       <div class="vent-text">
         <p class="over">Per chi guida un team</p>
-        <h2>Sfogati. Hai un minuto.</h2>
-        <p class="lead">Dimmi a voce tutto quello che vorresti cambiare del tuo lavoro. Senza filtri, senza slide, senza dover sembrare bravo. È il primo passo per uscire dal fiume: dirlo ad alta voce.</p>
+        <h2>Sfogati. Dimmi tutto quello che non va.</h2>
+        <p class="lead">Un minuto, a voce. La riunione che aboliresti, il file che gira tre volte, l'urgenza che urgente non era. Senza filtri, senza slide, senza dover sembrare bravo. Dirlo ad alta voce è già il primo passo fuori dal fiume.</p>
         <p class="vent-prompt" id="vent-prompt" aria-live="polite">Cosa ti fa perdere più tempo ogni settimana?</p>
-        <p class="note">La registrazione resta sul tuo dispositivo finché non premi Invia. Arriva solo a me, Massimo. Nessuna AI la ascolta o la trascrive.</p>
+        <p class="note">Finché non premi Invia, la registrazione resta sul tuo dispositivo. Poi arriva solo a me e la ascolto io, di persona. Dopo 30 giorni si cancella da sola. <button type="button" class="linkish" data-privacy>Come tratto la tua voce</button></p>
       </div>
       <div class="vent-box">
         <button type="button" class="vent-btn" id="vent-btn" aria-describedby="vent-status">
           <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="vent-ring"/></svg>
-          <span class="vent-label" id="vent-label">Registra</span>
+          <span class="vent-label" id="vent-label">Sfogati</span>
           <span class="vent-time" id="vent-time">1:00</span>
         </button>
-        <p class="vent-status" id="vent-status" aria-live="polite">Premi e parla. Si ferma da solo dopo un minuto.</p>
+        <p class="vent-status" id="vent-status" aria-live="polite">Premi e parla. Dopo un minuto mi fermo io.</p>
         <div class="vent-after" id="vent-after" hidden>
           <audio id="vent-audio" controls></audio>
-          <label class="consent"><input type="checkbox" id="vent-consent"> Acconsento a inviare la mia registrazione a Massimo Caria, che la userà solo per ricontattarmi e la cancellerà entro 30 giorni.</label>
-          <label class="field-in"><span>Come ti ricontatto? (email o telefono, facoltativo)</span><input type="text" id="vent-contact" autocomplete="email"></label>
+          <label class="consent"><input type="checkbox" id="vent-consent"> <span>Ho letto <button type="button" class="linkish" data-privacy>l'informativa</button> e acconsento a inviare la registrazione a Massimo Caria, che la conserva nel suo Google Drive per 30 giorni.</span></label>
+          <label class="field-in"><span>Vuoi una risposta? Lasciami email o telefono (facoltativo)</span><input type="text" id="vent-contact" autocomplete="email" maxlength="200"></label>
+          <label class="hp" aria-hidden="true">Sito <input type="text" id="vent-hp" tabindex="-1" autocomplete="off"></label>
           <div class="ctas">
-            <button type="button" class="btn accent" id="vent-send" disabled>Invia a Massimo</button>
+            <button type="button" class="btn accent" id="vent-send" disabled>Mandami lo sfogo</button>
             <button type="button" class="btn plain" id="vent-redo">Ricomincia</button>
           </div>
         </div>
-        <p class="note" id="vent-alt">Preferisci scrivere? <a href="mailto:max@intellitalia.it?subject=Sfogati">max@intellitalia.it</a></p>
+        <p class="note" id="vent-alt">Preferisci scrivere? <a href="mailto:max@intellitalia.it?subject=Sfogati">max@intellitalia.it</a> · <a href="/privacy.html">Privacy</a></p>
       </div>
     </div>
   </section>
@@ -263,8 +264,22 @@
         <a class="btn accent" href="mailto:max@intellitalia.it?subject=Workshop%20sui%20processi">Scrivimi per un workshop</a>
       </div>
     </div>
-    <footer><span>Massimo Caria · Innovation manager per il turismo · consulting.destinova.it</span><span>Riferimenti normativi da verificare con il DPO a ogni progetto.</span></footer>
+    <footer><span>Massimo Caria · Innovation manager per il turismo · consulting.destinova.it</span><span><a href="/privacy.html">Privacy</a> · Riferimenti normativi da verificare con il DPO a ogni progetto.</span></footer>
   </div>
 </div>
+<dialog class="privacy-dlg" id="privacy-dlg" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Come tratto la tua voce</h2>
+  <ul>
+    <li><b>Chi:</b> io, Massimo Caria, sono il titolare. Scrivimi a max@intellitalia.it per qualsiasi richiesta.</li>
+    <li><b>Cosa:</b> la registrazione e, se lo lasci, un contatto. Niente altro.</li>
+    <li><b>Perché:</b> ascoltare cosa non funziona nel tuo lavoro e, se vuoi, risponderti. Niente newsletter, niente profilazione.</li>
+    <li><b>Dove:</b> la pagina e l'invio passano da Vercel (server a Francoforte), il file finisce nel mio Google Drive.</li>
+    <li><b>Quanto:</b> 30 giorni, poi si cancella in automatico.</li>
+    <li><b>AI:</b> la ascolto io. Posso trascriverla con uno strumento di trascrizione, mai per addestrare modelli o prendere decisioni su di te.</li>
+    <li><b>I tuoi diritti:</b> puoi chiedermi in ogni momento di cancellarla, anche prima dei 30 giorni.</li>
+  </ul>
+  <p class="note">Un consiglio: non serve fare nomi di colleghi né parlare di salute. Bastano i problemi.</p>
+  <div class="ctas"><a class="btn plain" href="/privacy.html">Informativa completa</a><button type="button" class="btn accent" id="privacy-close">Ho capito</button></div>
+</dialog>
   </body>
 </html>

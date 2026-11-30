@@ -96,7 +96,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
       blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
       audio.src = URL.createObjectURL(blob);
       after.hidden = false;
-      btn.classList.remove('rec'); label.textContent = 'Registra di nuovo';
+      btn.classList.remove('rec'); label.textContent = 'Di nuovo';
       status.textContent = 'Fatto. Riascoltalo e, se ti va, mandamelo.';
       rec = null;
     };
@@ -107,7 +107,7 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   }
   function stop() { clearInterval(timer); if (rec && rec.state !== 'inactive') rec.stop(); }
   btn.addEventListener('click', () => (rec ? stop() : start()));
-  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Registra'; status.textContent = 'Premi e parla. Si ferma da solo dopo un minuto.'; });
+  $('vent-redo').addEventListener('click', () => { after.hidden = true; blob = null; consent.checked = false; send.disabled = true; left = MAX; draw(); label.textContent = 'Sfogati'; status.textContent = 'Premi e parla. Dopo un minuto mi fermo io.'; });
   consent.addEventListener('change', () => { send.disabled = !consent.checked || !blob; });
   send.addEventListener('click', async () => {
     if (!blob || !consent.checked) return;
@@ -116,14 +116,27 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
     fd.append('audio', blob, 'sfogo.' + (blob.type.includes('mp4') ? 'm4a' : 'webm'));
     fd.append('contatto', $('vent-contact').value.slice(0, 200));
     fd.append('consenso', 'si');
+    fd.append('sito', $('vent-hp').value);
     try {
       const r = await fetch('/api/sfogo', { method: 'POST', body: fd });
       if (!r.ok) throw new Error(String(r.status));
-      after.hidden = true; status.textContent = 'Arrivato. Grazie: lo ascolto io, di persona.';
+      after.hidden = true; status.textContent = 'Arrivato. Grazie: lo ascolto io, di persona.'; label.textContent = 'Sfogati'; blob = null; consent.checked = false;
     } catch {
       send.disabled = false;
       status.textContent = 'Invio non riuscito. Riprova tra poco o scrivimi a max@intellitalia.it.';
     }
   });
   draw();
+})();
+
+// Informativa privacy breve in finestra, con link a quella completa.
+(() => {
+  const dlg = document.getElementById('privacy-dlg');
+  if (!dlg) return;
+  document.querySelectorAll('[data-privacy]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else window.location.href = '/privacy.html';
+  }));
+  document.getElementById('privacy-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 })();
