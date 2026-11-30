@@ -22,7 +22,11 @@ export async function POST(request) {
   const declared = Number(request.headers.get('content-length') || 0);
   if (declared > MAX_BYTES + 64 * 1024) return json(413, { ok: false, error: 'troppo grande' });
 
-  const { SFOGATI_SCRIPT_URL: scriptUrl, SFOGATI_SECRET: secret } = process.env;
+  const { SFOGATI_SCRIPT_URL: rawScript, SFOGATI_SECRET: secret } = process.env;
+  // Accetta sia l'URL /exec completo sia il solo ID di deployment (AKfy...).
+  const scriptRef = (rawScript || '').trim();
+  const scriptUrl = /^https?:\/\//.test(scriptRef) ? scriptRef
+    : scriptRef ? `https://script.google.com/macros/s/${scriptRef}/exec` : '';
   if (!scriptUrl || !secret) return json(503, { ok: false, error: 'non configurato' });
 
   let form;
