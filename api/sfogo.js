@@ -10,7 +10,10 @@ const MIN_BYTES = 2 * 1024;
 const ALLOWED_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/aac', 'audio/x-m4a', 'video/webm', 'video/mp4'];
 const ALLOWED_ORIGINS = [/^https:\/\/consulting\.destinova\.it$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 
-const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const json = (status, body) => {
+  if (status >= 400) console.log('dove-fa-male', status, body.error || '');
+  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+};
 
 export async function POST(request) {
   const origin = request.headers.get('origin') || '';
@@ -47,9 +50,15 @@ export async function POST(request) {
       body: JSON.stringify({ secret, name: `dove-fa-male-${stamp}.${ext}`, mime: type, data, contatto }),
       redirect: 'follow',
     });
-    const out = await r.json().catch(() => null);
-    if (!r.ok || !out || !out.ok) throw new Error('script');
-  } catch {
+    const text = await r.text();
+    let out = null; try { out = JSON.parse(text); } catch {}
+    if (!r.ok || !out || !out.ok) {
+      // Solo diagnostica tecnica: mai il contenuto dell'audio o il contatto.
+      console.log('dove-fa-male script', r.status, r.url.split('?')[0], out ? JSON.stringify(out) : text.slice(0, 200).replace(/\s+/g, ' '));
+      throw new Error('script');
+    }
+  } catch (e) {
+    if (e.message !== 'script') console.log('dove-fa-male fetch', e.message);
     return json(502, { ok: false, error: 'salvataggio' });
   }
   return json(200, { ok: true });
