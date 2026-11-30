@@ -66,12 +66,13 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   const after = $('vent-after'), audio = $('vent-audio'), consent = $('vent-consent'), send = $('vent-send');
   const MAX = 60, C = 339.3;
   const prompts = [
+    'Cosa ti ha chiesto oggi l\'albergatore, per il bene della destinazione?',
+    'Il gelataio in centro: overtourism sì, purché passino da lui?',
+    'Quanti turisti ti hanno chiesto un centro commerciale a 1600 metri?',
+    'Quanto costa, oggi, passare sul sentiero del contadino?',
+    '200 km di autostrada per 40 minuti di tavolo?',
     'Quante riunioni di oggi potevano essere una mail?',
-    '200 km di autostrada per 40 minuti di incontro?',
-    'Ti hanno già chiesto: «Ma l\'AI non lo fa da sola?»',
-    'Quanti webinar sull\'AI ti hanno proposto questa settimana?',
-    'Qual è la parola che non vuoi più sentire in riunione?',
-    'Cosa faresti con un\'ora libera vera, senza notifiche?'
+    'Ti hanno già chiesto: «Ma l\'AI non lo fa da sola?»'
   ];
   let pi = 0;
   const promptEl = $('vent-prompt');
