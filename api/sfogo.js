@@ -22,7 +22,8 @@ export async function POST(request) {
   const declared = Number(request.headers.get('content-length') || 0);
   if (declared > MAX_BYTES + 64 * 1024) return json(413, { ok: false, error: 'troppo grande' });
 
-  const { SFOGATI_SCRIPT_URL: rawScript, SFOGATI_SECRET: secret } = process.env;
+  const { SFOGATI_SCRIPT_URL: rawScript, SFOGATI_SECRET: rawSecret } = process.env;
+  const secret = (rawSecret || '').trim().replace(/^['"]|['"]$/g, '');
   // Accetta sia l'URL /exec completo sia il solo ID di deployment (AKfy...).
   const scriptRef = (rawScript || '').trim();
   const scriptUrl = /^https?:\/\//.test(scriptRef) ? scriptRef
