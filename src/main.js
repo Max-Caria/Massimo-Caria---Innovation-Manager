@@ -67,7 +67,8 @@ document.querySelectorAll('.photo[data-file]').forEach((f)=>{
   const MAX = 60, C = 339.3;
   const prompts = [
     'Quante riunioni di oggi potevano essere una mail?',
-    'Quanti chilometri di autostrada per una firma?',
+    '200 km di autostrada per 40 minuti di incontro?',
+    'Ti hanno già chiesto: «Ma l\'AI non lo fa da sola?»',
     'Quanti webinar sull\'AI ti hanno proposto questa settimana?',
     'Qual è la parola che non vuoi più sentire in riunione?',
     'Cosa faresti con un\'ora libera vera, senza notifiche?'
